@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Responsabilidade Técnica</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    padding: 20px;
+}
+
+.formulario {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+}
+
+input {
+    width: 100%;
+    padding: 6px;
+    margin-bottom: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #1e3a5f;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.documento {
+    width: 210mm;
+    min-height: 297mm;
+    background: white;
+    margin: auto;
+    padding: 20mm;
+    border: 1px solid #000;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header img {
+    height: 60px;
+}
+
+.titulo {
+    text-align: center;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.linha {
+    display: inline-block;
+    border-bottom: 1px solid #000;
+    min-width: 200px;
+}
+
+.linha-longa {
+    display: inline-block;
+    border-bottom: 1px solid #000;
+    width: 100%;
+}
+
+p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.assinatura {
+    margin-top: 50px;
+    text-align: center;
+}
+
+@media print {
+    .formulario { display: none; }
+    body { padding: 0; background: white; }
+    .documento { border: none; margin: 0; width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="formulario">
+    <h3>Preencher Dados</h3>
+
+    <input id="nome" placeholder="Nome">
+    <input id="rg" placeholder="RG">
+    <input id="orgao" placeholder="Órgão Expedidor">
+    <input id="dataexp" placeholder="Data Expedição">
+    <input id="cpf" placeholder="CPF">
+
+    <input id="formacao" placeholder="Formação Acadêmica">
+    <input id="conselho" placeholder="Conselho">
+    <input id="inscricao" placeholder="Nº Inscrição">
+
+    <input id="endereco" placeholder="Endereço">
+    <input id="bairro" placeholder="Bairro">
+    <input id="municipio" placeholder="Município">
+    <input id="uf" placeholder="UF">
+    <input id="telefone" placeholder="Telefone">
+    <input id="email" placeholder="Email">
+
+    <hr>
+
+    <input id="razao" placeholder="Razão Social">
+    <input id="fantasia" placeholder="Nome Fantasia">
+    <input id="cnpj" placeholder="CNPJ">
+    <input id="ie" placeholder="Inscrição Estadual">
+
+    <input id="endempresa" placeholder="Endereço Empresa">
+    <input id="bairroempresa" placeholder="Bairro Empresa">
+    <input id="munempresa" placeholder="Município Empresa">
+    <input id="ufempresa" placeholder="UF Empresa">
+    <input id="telempresa" placeholder="Telefone Empresa">
+    <input id="emailempresa" placeholder="Email Empresa">
+
+    <button onclick="gerar()">Gerar</button>
+    <button onclick="window.print()">Imprimir</button>
+</div>
+
+<div class="documento">
+
+    <div class="header">
+        <img src="sus.jpeg">
+        <img src="guaxupe.jpeg">
+        <img src="vigilancia.jpeg">
+    </div>
+
+    <div class="titulo">
+        ANEXO II – RESOLUÇÃO SES/MG Nº 10.601 DE 21 DE OUTUBRO DE 2025<br>
+        TERMO DE RESPONSABILIDADE TÉCNICA
+    </div>
+
+    <p>
+        Eu, <span class="linha" id="v_nome"></span>,
+        portador dos documentos abaixo:
+    </p>
+
+    <p>
+        RG: <span class="linha" id="v_rg"></span>,
+        Órgão: <span class="linha" id="v_orgao"></span>,
+        Data: <span class="linha" id="v_dataexp"></span>
+    </p>
+
+    <p>CPF: <span class="linha" id="v_cpf"></span></p>
+
+    <p>Formação: <span class="linha-longa" id="v_formacao"></span></p>
+
+    <p>
+        Conselho: <span class="linha" id="v_conselho"></span>
+        Nº Inscrição: <span class="linha" id="v_inscricao"></span>
+    </p>
+
+    <p>Endereço: <span class="linha-longa" id="v_endereco"></span></p>
+
+    <p>
+        Bairro: <span class="linha" id="v_bairro"></span>
+        Município: <span class="linha" id="v_municipio"></span>
+        UF: <span class="linha" id="v_uf"></span>
+    </p>
+
+    <p>
+        Telefone: <span class="linha" id="v_telefone"></span>
+        E-mail: <span class="linha" id="v_email"></span>
+    </p>
+
+    <p><strong>Declaro assumir a responsabilidade técnica pelo estabelecimento abaixo:</strong></p>
+
+    <p>Razão Social: <span class="linha-longa" id="v_razao"></span></p>
+    <p>Nome Fantasia: <span class="linha-longa" id="v_fantasia"></span></p>
+
+    <p>
+        CNPJ: <span class="linha" id="v_cnpj"></span>
+        I.E.: <span class="linha" id="v_ie"></span>
+    </p>
+
+    <p>Endereço: <span class="linha-longa" id="v_endempresa"></span></p>
+
+    <p>
+        Bairro: <span class="linha" id="v_bairroempresa"></span>
+        Município: <span class="linha" id="v_munempresa"></span>
+        UF: <span class="linha" id="v_ufempresa"></span>
+    </p>
+
+    <p>
+        Telefone: <span class="linha" id="v_telempresa"></span>
+        E-mail: <span class="linha" id="v_emailempresa"></span>
+    </p>
+
+    <p>
+        no qual me comprometo a prestar assistência efetiva, de acordo com a legislação vigente.
+    </p>
+
+    <p id="data"></p>
+
+    <div class="assinatura">
+        _______________________________<br>
+        ASSINATURA DO RESPONSÁVEL TÉCNICO
+    </div>
+
+</div>
+
+<script>
+function gerar() {
+    function set(id, value) {
+        document.getElementById(id).innerText = value;
+    }
+
+    set("v_nome", nome.value);
+    set("v_rg", rg.value);
+    set("v_orgao", orgao.value);
+    set("v_dataexp", dataexp.value);
+    set("v_cpf", cpf.value);
+
+    set("v_formacao", formacao.value);
+    set("v_conselho", conselho.value);
+    set("v_inscricao", inscricao.value);
+
+    set("v_endereco", endereco.value);
+    set("v_bairro", bairro.value);
+    set("v_municipio", municipio.value);
+    set("v_uf", uf.value);
+    set("v_telefone", telefone.value);
+    set("v_email", email.value);
+
+    set("v_razao", razao.value);
+    set("v_fantasia", fantasia.value);
+    set("v_cnpj", cnpj.value);
+    set("v_ie", ie.value);
+
+    set("v_endempresa", endempresa.value);
+    set("v_bairroempresa", bairroempresa.value);
+    set("v_munempresa", munempresa.value);
+    set("v_ufempresa", ufempresa.value);
+    set("v_telempresa", telempresa.value);
+    set("v_emailempresa", emailempresa.value);
+
+    const hoje = new Date();
+    document.getElementById("data").innerText =
+        "Guaxupé, " + hoje.getDate() + " de " +
+        hoje.toLocaleString('pt-BR', { month: 'long' }) +
+        " de " + hoje.getFullYear();
+}
+</script>
+
+</body>
+</html>
